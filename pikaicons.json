@@ -1,0 +1,108 @@
+{
+  "framework": "react-tsx",
+  "dir": "src/components/icons",
+  "importAlias": "@/components/icons",
+  "variant": "stroke",
+  "icons": {
+    "alert-circle": {
+      "name": "alert-circle",
+      "variant": "stroke"
+    },
+    "alert-triangle": {
+      "name": "alert-triangle",
+      "variant": "stroke"
+    },
+    "arrow-right": {
+      "name": "arrow-right",
+      "variant": "stroke"
+    },
+    "bot": {
+      "name": "bot",
+      "variant": "stroke"
+    },
+    "burger-menu-three": {
+      "name": "burger-menu-three",
+      "variant": "stroke"
+    },
+    "calendar-default": {
+      "name": "calendar-default",
+      "variant": "stroke"
+    },
+    "chevron-down": {
+      "name": "chevron-down",
+      "variant": "stroke"
+    },
+    "chevron-up": {
+      "name": "chevron-up",
+      "variant": "stroke"
+    },
+    "cloud-sun": {
+      "name": "cloud-sun",
+      "variant": "stroke"
+    },
+    "database": {
+      "name": "database",
+      "variant": "stroke"
+    },
+    "git-branch": {
+      "name": "git-branch",
+      "variant": "stroke"
+    },
+    "graph-trend-line": {
+      "name": "graph-trend-line",
+      "variant": "stroke"
+    },
+    "layer-three": {
+      "name": "layer-three",
+      "variant": "stroke"
+    },
+    "log-in-right": {
+      "name": "log-in-right",
+      "variant": "stroke"
+    },
+    "map-pin": {
+      "name": "map-pin",
+      "variant": "stroke"
+    },
+    "moon": {
+      "name": "moon",
+      "variant": "stroke"
+    },
+    "multiple-cross-cancel-default": {
+      "name": "multiple-cross-cancel-default",
+      "variant": "stroke"
+    },
+    "refresh": {
+      "name": "refresh",
+      "variant": "stroke"
+    },
+    "search-default": {
+      "name": "search-default",
+      "variant": "stroke"
+    },
+    "send-plane-horizontal": {
+      "name": "send-plane-horizontal",
+      "variant": "stroke"
+    },
+    "shield-check": {
+      "name": "shield-check",
+      "variant": "stroke"
+    },
+    "sparkle-ai-01": {
+      "name": "sparkle-ai-01",
+      "variant": "stroke"
+    },
+    "stethoscope": {
+      "name": "stethoscope",
+      "variant": "stroke"
+    },
+    "sun": {
+      "name": "sun",
+      "variant": "stroke"
+    },
+    "user-default": {
+      "name": "user-default",
+      "variant": "stroke"
+    }
+  }
+}
