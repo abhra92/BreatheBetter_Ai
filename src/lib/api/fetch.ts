@@ -17,6 +17,15 @@ export async function fetchWithTimeout(
   try {
     const res = await fetch(url, { signal: controller.signal, ...rest });
     return res;
+  } catch (err) {
+    if (err instanceof Error && err.name === "AbortError") {
+      throw new APIError(`Upstream timed out after ${timeoutMs}ms: ${new URL(url).host}`, 504);
+    }
+    const cause = err instanceof Error ? (err.cause as { code?: string } | undefined)?.code : undefined;
+    throw new APIError(
+      `Upstream unreachable: ${new URL(url).host}${cause ? ` (${cause})` : ""}`,
+      502,
+    );
   } finally {
     clearTimeout(timer);
   }

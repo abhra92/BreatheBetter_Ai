@@ -6,6 +6,7 @@ const BASE = "https://airquality.xkdr.org";
 
 export interface XKDRMeasurement {
   station?: string;
+  station_name?: string;
   city?: string;
   state?: string;
   parameter?: string;
@@ -16,6 +17,26 @@ export interface XKDRMeasurement {
   latitude?: number;
   longitude?: number;
   [key: string]: unknown;
+}
+
+export interface XKDRStation {
+  station_id?: string;
+  station_name?: string;
+  city_name?: string;
+  state_name?: string;
+  latitude?: number;
+  longitude?: number;
+  [key: string]: unknown;
+}
+
+// XKDR wraps every collection as { meta, data }; tolerate a bare array too.
+function unwrapRows<T>(payload: unknown): T[] {
+  if (Array.isArray(payload)) return payload as T[];
+  if (payload && typeof payload === "object") {
+    const rows = (payload as { data?: unknown }).data;
+    if (Array.isArray(rows)) return rows as T[];
+  }
+  return [];
 }
 
 const PARAM_MAP: Record<string, string> = {
@@ -55,10 +76,11 @@ export async function fetchXKDRMeasurements(
   if (opts.dateTo) params.set("date_to", opts.dateTo);
   if (opts.limit) params.set("limit", String(opts.limit));
 
-  const res = await fetchJSON<XKDRMeasurement[]>(`${BASE}/v1/measurements?${params}`, {
+  const payload = await fetchJSON<unknown>(`${BASE}/v1/measurements?${params}`, {
     headers: { Authorization: `Bearer ${token}` },
     timeoutMs: 20000,
   });
+  const res = unwrapRows<XKDRMeasurement>(payload);
 
   const latestByParam = new Map<string, { value: number; unit: string; updated: string }>();
   let lastUpdate: string | null = null;
@@ -69,7 +91,7 @@ export async function fetchXKDRMeasurements(
     if (!mapped) continue;
     const updated = String(m.last_updated ?? m.date ?? "");
     if (updated && (!lastUpdate || updated > lastUpdate)) lastUpdate = updated;
-    if (m.station) station = m.station;
+    station = m.station_name ?? m.station ?? station;
     const existing = latestByParam.get(mapped);
     if (!existing || updated > existing.updated) {
       latestByParam.set(mapped, { value: Number(m.value), unit: String(m.unit ?? ""), updated });
@@ -88,18 +110,20 @@ export async function fetchXKDRMeasurements(
 export async function fetchXKDRStations(token: string): Promise<Array<{ id: string; name: string; city: string; state: string; latitude?: number; longitude?: number }>> {
   if (!token) return [];
   try {
-    const res = await fetchJSON<Array<{ id?: string; name?: string; city?: string; state?: string; latitude?: number; longitude?: number }>>(`${BASE}/v1/stations`, {
+    const payload = await fetchJSON<unknown>(`${BASE}/v1/stations`, {
       headers: { Authorization: `Bearer ${token}` },
       timeoutMs: 15000,
     });
-    return res.map((s: { id?: unknown; name?: unknown; city?: unknown; state?: unknown; latitude?: unknown; longitude?: unknown }) => ({
-      id: String(s.id ?? ""),
-      name: String(s.name ?? ""),
-      city: String(s.city ?? ""),
-      state: String(s.state ?? ""),
-      latitude: Number(s.latitude),
-      longitude: Number(s.longitude),
-    }));
+    return unwrapRows<XKDRStation>(payload)
+      .map((s) => ({
+        id: String(s.station_id ?? ""),
+        name: String(s.station_name ?? ""),
+        city: String(s.city_name ?? ""),
+        state: String(s.state_name ?? ""),
+        latitude: Number(s.latitude),
+        longitude: Number(s.longitude),
+      }))
+      .filter((s) => Boolean(s.id && s.name));
   } catch {
     return [];
   }
