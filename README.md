@@ -2,20 +2,20 @@
 
 **Breathe Better. Build Smarter.** Technology for Cleaner Air.
 
-An air-quality intelligence platform for India: live AQI from CPCB monitoring stations, historical trends, location comparison, model-based forecasts, and health guidance \u2014 built with Next.js 16, React, Tailwind CSS, and shadcn-style UI primitives.
+An air-quality intelligence platform for India: live AQI from CPCB monitoring stations, historical trends, location comparison, model-based forecasts, and health guidance — built with Next.js 16, React, Tailwind CSS, and shadcn-style UI primitives.
 
-Built for the **Lets Code Diwali Challenge 2026** \u2014 Theme: Technology for Cleaner Air.
+Built for the **Lets Code Diwali Challenge 2026** — Theme: Technology for Cleaner Air.
 
 ## Features
 
-- **Live AQI dashboard** \u2014 observed readings from CPCB/data.gov.in monitoring stations, computed with the official Indian National AQI methodology (pollutant breakpoints, linear interpolation, sub-indices, max-valid-sub-index aggregation).
-- **Pollutant cards** \u2014 PM2.5, PM10, NO2, SO2, CO, O3 with units and category badges.
-- **Live pollution map** \u2014 Leaflet/OpenStreetMap markers for monitoring stations across India.
-- **Historical tracker** \u2014 daily PM2.5/PM10 trends from XKDR India Air Quality API, with date-range selection.
-- **Location comparison** \u2014 compare AQI and pollutants across up to three locations.
-- **Forecast dashboard** \u2014 five-day model forecast (Open-Meteo / CAMS), clearly labelled MODEL FORECAST.
-- **Health & safety** \u2014 CPCB AQI categories, health implications, precautions (general guidance, not medical advice).
-- **About** \u2014 methodology, data sources, attribution, limitations.
+- **Live AQI dashboard** — observed readings from CPCB/data.gov.in monitoring stations, computed with the official Indian National AQI methodology (pollutant breakpoints, linear interpolation, sub-indices, max-valid-sub-index aggregation).
+- **Pollutant cards** — PM2.5, PM10, NO2, SO2, CO, O3 with units and category badges.
+- **Live pollution map** — Leaflet/OpenStreetMap markers for monitoring stations across India.
+- **Historical tracker** — daily PM2.5/PM10 trends from XKDR India Air Quality API, with date-range selection.
+- **Location comparison** — compare AQI and pollutants across up to three locations.
+- **Forecast dashboard** — five-day model forecast (Open-Meteo / CAMS), clearly labelled MODEL FORECAST.
+- **Health & safety** — CPCB AQI categories, health implications, precautions (general guidance, not medical advice).
+- **About** — methodology, data sources, attribution, limitations.
 - Dark/light theme, responsive mobile navigation, loading/error/empty states.
 
 ## Technology stack
@@ -51,17 +51,17 @@ Built for the **Lets Code Diwali Challenge 2026** \u2014 Theme: Technology for C
 - Per-pollutant sub-index; overall AQI = maximum valid sub-index.
 - Overall AQI computed only when at least three pollutants have valid data, including PM2.5 or PM10.
 - PM2.5/PM10/SO2/NO2 use 24-hour averaging; CO/O3 use 8-hour averaging.
-- Categories: Good (0\u201350), Satisfactory (51\u2013100), Moderate (101\u2013200), Poor (201\u2013300), Very Poor (301\u2013400), Severe (401\u2013500).
+- Categories: Good (0–50), Satisfactory (51–100), Moderate (101–200), Poor (201–300), Very Poor (301–400), Severe (401–500).
 
-When averaging-window data is unavailable, the UI shows "Insufficient data for AQI" \u2014 no fabricated values.
+When averaging-window data is unavailable, the UI shows "Insufficient data for AQI" — no fabricated values.
 
 ## Data labels
 
 Every series is explicitly labelled:
 
-- `OBSERVED` \u2014 live CPCB/data.gov.in station readings
-- `HISTORICAL` \u2014 XKDR historical records
-- `MODEL FORECAST` \u2014 Open-Meteo/CAMS model estimates (not CPCB AQI)
+- `OBSERVED` — live CPCB/data.gov.in station readings
+- `HISTORICAL` — XKDR historical records
+- `MODEL FORECAST` — Open-Meteo/CAMS model estimates (not CPCB AQI)
 
 Observed, historical, and forecast data are never mixed on an unlabeled chart.
 
@@ -98,9 +98,9 @@ WAQI_TOKEN=
 
 All credentials are server-only (never `NEXT_PUBLIC_`). When a key is absent, that integration is gracefully disabled and the UI explains how to configure it.
 
-- `DATA_GOV_IN_API_KEY` \u2014 live observations (register at data.gov.in).
-- `XKDR_API_KEY` \u2014 historical data and stations (register at https://airquality.xkdr.org/signup).
-- `WAQI_TOKEN` \u2014 optional WAQI station AQI (https://aqicn.org/data-platform/token/).
+- `DATA_GOV_IN_API_KEY` — live observations (register at data.gov.in).
+- `XKDR_API_KEY` — historical data and stations (register at https://airquality.xkdr.org/signup).
+- `WAQI_TOKEN` — optional WAQI station AQI (https://aqicn.org/data-platform/token/).
 
 ## Getting a data.gov.in API key
 
@@ -150,9 +150,9 @@ npm run dev
 
 ## Deployment on Vercel
 
-1. Push the repository to GitHub (no secrets \u2014 `.env.local` is gitignored).
+1. Push the repository to GitHub (no secrets — `.env.local` is gitignored).
 2. Import the project in Vercel.
-3. Add the environment variables (`DATA_GOV_IN_API_KEY`, `XKDR_API_KEY`, optional `WAQI_TOKEN`) in Project Settings \u2192 Environment Variables.
+3. Add the environment variables (`DATA_GOV_IN_API_KEY`, `XKDR_API_KEY`, optional `WAQI_TOKEN`) in Project Settings → Environment Variables.
 4. Deploy. Framework preset: Next.js.
 
 ## Data limitations
@@ -165,11 +165,11 @@ npm run dev
 
 ## Attribution
 
-- Central Pollution Control Board (CPCB) via data.gov.in \u2014 Real-Time Air Quality Index at various locations.
+- Central Pollution Control Board (CPCB) via data.gov.in — Real-Time Air Quality Index at various locations.
 - XKDR India Air Quality API (airquality.xkdr.org).
 - Open-Meteo Air Quality API (CAMS model data).
 - OpenStreetMap contributors (map tiles).
 
 ## License
 
-MIT \u2014 built for the Lets Code Diwali Challenge 2026.
+MIT — built for the Lets Code Diwali Challenge 2026.
